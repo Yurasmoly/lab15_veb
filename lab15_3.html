@@ -5,11 +5,11 @@
     <title>ПП-26 Смольський Юрій - Завдання 3</title>
 </head>
 <body>
-    <h2>Завдання 3: Шифратор (зсув +1)</h2>
-    <textarea id="sourceText" rows="4" cols="50">Привіт, я Юрій!</textarea><br>
+    <h2>Завдання 3: Шифратор (Доопрацьований)</h2>
+    <textarea id="sourceText" rows="4" cols="50">Привіт, я Юрій! Їжак і Ґава.</textarea><br>
     <button onclick="encrypt()">Зашифрувати</button>
     <h3>Результат:</h3>
-    <p id="resultText" style="font-family: monospace; font-size: 1.2em; color: blue;"></p>
+    <p id="resultText" style="font-family: monospace; font-size: 1.2em; color: rgb(214, 228, 15);"></p>
 
     <script>
         function encrypt() {
@@ -18,16 +18,37 @@
 
             for (let i = 0; i < str.length; i++) {
                 let char = str[i];
-                let code = str.charCodeAt(i);
-                let newChar = char;
+                let newChar = char; 
 
-                // Перевірка для кирилиці (спрощена)
-                // 'я' -> 'а', 'Я' -> 'А'
                 if (char === 'я') newChar = 'а';
                 else if (char === 'Я') newChar = 'А';
-                // Діапазони: А-Я (1040-1071), а-я (1072-1103), Іі, Її, Єє
-                else if ((code >= 1028 && code < 1168) || (code >= 65 && code <= 122)) {
-                     newChar = String.fromCharCode(code + 1);
+                
+                else if (char === 'є') newChar = 'ж';
+                else if (char === 'Є') newChar = 'Ж';
+                
+                else if (char === 'і') newChar = 'ї';
+                else if (char === 'І') newChar = 'Ї';
+                
+                else if (char === 'ї') newChar = 'й';
+                else if (char === 'Ї') newChar = 'Й';
+                
+                else if (char === 'ґ') newChar = 'д';
+                else if (char === 'Ґ') newChar = 'Д';
+
+                // Також треба виправити, що після 'и' йде 'і', а не 'й'
+                else if (char === 'и') newChar = 'і';
+                else if (char === 'И') newChar = 'І';
+                
+                else if (char === 'г') newChar = 'ґ';
+                else if (char === 'Г') newChar = 'Ґ';
+
+                // 2. Для всіх інших літер використовуємо математику (код + 1)
+                else {
+                    let code = str.charCodeAt(i);
+                    // Перевіряємо, чи це взагалі кирилиця (основний блок) або латиниця
+                    if ((code >= 1040 && code <= 1103) || (code >= 65 && code <= 122)) {
+                         newChar = String.fromCharCode(code + 1);
+                    }
                 }
                 
                 result += newChar;
