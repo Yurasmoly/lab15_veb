@@ -26,7 +26,7 @@
                 if (char === 'я') newChar = 'а';
                 else if (char === 'Я') newChar = 'А';
                 // Діапазони: А-Я (1040-1071), а-я (1072-1103), Іі, Її, Єє
-                else if ((code >= 1040 && code < 1103) || (code >= 65 && code <= 122)) {
+                else if ((code >= 1028 && code < 1168) || (code >= 65 && code <= 122)) {
                      newChar = String.fromCharCode(code + 1);
                 }
                 
