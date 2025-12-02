@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ПП-26 Смольський Юрій - Завдання 1</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .result { margin-top: 20px; font-weight: bold; color: green; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 1 (Варіант 10)</h2>
+    <p>Введіть рядок (наприклад: "Test. STring. ST. End."):</p>
+    <input type="text" id="inputString" size="50" value="Test. STring. ST. End.">
+    <button onclick="processString()">Виконати</button>
+
+    <div id="output" class="result"></div>
+
+    <script>
+        function processString() {
+            let str = document.getElementById('inputString').value;
+            
+            // 1. Підрахунок точок перед пробілом
+            let dotSpaceCount = 0;
+            for (let i = 0; i < str.length - 1; i++) {
+                if (str[i] === '.' && str[i+1] === ' ') {
+                    dotSpaceCount++;
+                }
+            }
+
+            // 2. Заміна 'ST' на 'P' (глобально)
+            // Використовуємо регулярний вираз /ST/g для заміни всіх входжень
+            let newStr = str.replace(/ST/g, 'P');
+
+            let outputDiv = document.getElementById('output');
+            outputDiv.innerHTML = `
+                <p>Оригінальний рядок: "${str}"</p>
+                <p>Кількість крапок перед пробілом: ${dotSpaceCount}</p>
+                <p>Змінений рядок: "${newStr}"</p>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ПП-26 Смольський Юрій - Завдання 3</title>
+</head>
+<body>
+    <h2>Завдання 3: Шифратор (зсув +1)</h2>
+    <textarea id="sourceText" rows="4" cols="50">Привіт, я Юрій!</textarea><br>
+    <button onclick="encrypt()">Зашифрувати</button>
+    <h3>Результат:</h3>
+    <p id="resultText" style="font-family: monospace; font-size: 1.2em; color: blue;"></p>
+
+    <script>
+        function encrypt() {
+            let str = document.getElementById('sourceText').value;
+            let result = "";
+
+            for (let i = 0; i < str.length; i++) {
+                let char = str[i];
+                let code = str.charCodeAt(i);
+                let newChar = char;
+
+                // Перевірка для кирилиці (спрощена)
+                // 'я' -> 'а', 'Я' -> 'А'
+                if (char === 'я') newChar = 'а';
+                else if (char === 'Я') newChar = 'А';
+                // Діапазони: А-Я (1040-1071), а-я (1072-1103), Іі, Її, Єє
+                else if ((code >= 1040 && code < 1103) || (code >= 65 && code <= 122)) {
+                     newChar = String.fromCharCode(code + 1);
+                }
+                
+                result += newChar;
+            }
+            document.getElementById('resultText').textContent = result;
+        }
+    </script>
+</body>
+</html>

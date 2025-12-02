@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ПП-26 Смольський Юрій - Завдання 4</title>
+</head>
+<body>
+    <h2>Завдання 4: Перемішування літер</h2>
+    <textarea id="textShuffle" rows="4" cols="50">Програма перемішує букви у словах</textarea><br>
+    <button onclick="scrambleText()">Перемішати</button>
+    <h3>Результат:</h3>
+    <p id="shuffledOutput" style="font-weight: bold;"></p>
+
+    <script>
+        function scrambleWord(word) {
+            if (word.length <= 3) return word; // Не чіпаємо короткі слова
+
+            let first = word[0];
+            let last = word[word.length - 1];
+            let middle = word.slice(1, -1).split('');
+
+            // Алгоритм Фішера-Єйтса для перемішування
+            for (let i = middle.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [middle[i], middle[j]] = [middle[j], middle[i]];
+            }
+            return first + middle.join('') + last;
+        }
+
+        function scrambleText() {
+            let text = document.getElementById('textShuffle').value;
+            // Розбиваємо текст на слова, зберігаючи розділові знаки (спрощено)
+            let words = text.split(' ');
+            let scrambledWords = words.map(word => {
+                return scrambleWord(word);
+            });
+
+            document.getElementById('shuffledOutput').innerText = scrambledWords.join(' ');
+        }
+    </script>
+</body>
+</html>

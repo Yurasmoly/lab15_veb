@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ПП-26 Смольський Юрій - Завдання 2</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .result { margin-top: 20px; background: #15a05d; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 2 (Варіант 10)</h2>
+    <p>Введіть речення (мінімум 3 слова):</p>
+    <input type="text" id="inputText" size="60" value="Анна любить ананас і сонце">
+    <button onclick="processText()">Опрацювати</button>
+
+    <div id="output" class="result"></div>
+
+    <script>
+        function processText() {
+            let text = document.getElementById('inputText').value;
+            
+            // Розбиваємо на слова (враховуємо, що пробілів може бути декілька)
+            let words = text.trim().split(/\s+/);
+
+            if (words.length < 3) {
+                alert("Будь ласка, введіть мінімум 3 слова!");
+                return;
+            }
+
+            // 1. Перестановка: Третє слово (індекс 2) поставити після першого (індекс 0)
+            let thirdWord = words[2];
+            // Видаляємо третє слово
+            words.splice(2, 1);
+            // Вставляємо його після першого (тобто на позицію 1)
+            words.splice(1, 0, thirdWord);
+            
+            let newText = words.join(" ");
+
+            // 2. Підрахунок слів, де перша та остання літери збігаються
+            let sameCharCount = 0;
+            let matchingWords = []; 
+
+            
+            for (let word of words) {
+                // Приводимо до нижнього регістру для порівняння (А == а)
+                let cleanWord = word.replace(/[.,!?;:]/g, ""); // очистимо від розділових знаків 
+                if (cleanWord.length > 0) {
+                    let first = cleanWord[0].toLowerCase();
+                    let last = cleanWord[cleanWord.length - 1].toLowerCase();
+                    if (first === last) {
+                        sameCharCount++;
+                        matchingWords.push(cleanWord);
+                    }
+                }
+            }
+
+            document.getElementById('output').innerHTML = `
+                <p><strong>Результат перестановки (3-тє слово після 1-го):</strong><br> ${newText}</p>
+                <p><strong>Кількість слів з однаковою першою і останньою літерою:</strong> ${sameCharCount} (${matchingWords.join(', ')})</p>
+            `;
+        }
+    </script>
+</body>
+</html>
